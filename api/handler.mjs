@@ -51,7 +51,13 @@ let claimedAdminCredential = null;
 const SESSION_TTL_MS = 1000 * 60 * 60 * 4;
 const voiceCache = new Map();
 
-const getEnvPasscode = () => (process.env.ADMIN_PASSCODE || '').trim();
+const getEnvPasscode = () => {
+  let raw = (process.env.ADMIN_PASSCODE || process.env.ADMIN_PASSWORD || '').trim();
+  if ((raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'"))) {
+    raw = raw.slice(1, -1).trim();
+  }
+  return raw;
+};
 
 const getSigningKey = () => {
   const envPass = getEnvPasscode();

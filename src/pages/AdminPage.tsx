@@ -14,6 +14,8 @@ import {
   ChevronDown,
   ChevronUp,
   Download,
+  Eye,
+  EyeOff,
   FileSpreadsheet,
   FileText,
   Lock,
@@ -65,6 +67,8 @@ export function AdminPage({
 }: AdminPageProps) {
   // Server passcode auth state (strictly kept in React memory, never localStorage)
   const [passcodeConfigured, setPasscodeConfigured] = useState<boolean | null>(null);
+  const [envPasscodeActive, setEnvPasscodeActive] = useState<boolean>(false);
+  const [showPasscode, setShowPasscode] = useState<boolean>(false);
   const [adminToken, setAdminToken] = useState<string>('');
   const [passcodeInput, setPasscodeInput] = useState('');
   const [confirmPasscode, setConfirmPasscode] = useState('');
@@ -102,9 +106,11 @@ export function AdminPage({
       });
       const data = (await res.json()) as {
         configured: boolean;
+        envOverride?: boolean;
         authenticated: boolean;
       };
       setPasscodeConfigured(data.configured);
+      setEnvPasscodeActive(Boolean(data.envOverride));
       if (!data.authenticated && token) {
         setAdminToken('');
       }
@@ -599,14 +605,32 @@ export function AdminPage({
               <label className="mb-1.5 block text-xs font-medium text-[#5D3A3F]">
                 {isSetupMode ? 'নতুন পাসকোড (কমপক্ষে ৪ অক্ষর)' : 'অ্যাডমিন পাসকোড'}
               </label>
-              <input
-                type="password"
-                value={passcodeInput}
-                onChange={(e) => setPasscodeInput(e.target.value)}
-                maxLength={64}
-                placeholder="••••••••"
-                className="min-h-[48px] w-full rounded-xl border border-[#D4A59A]/65 bg-[#FDF6F5] px-4 text-sm text-[#3F272B] focus:border-[#C8969B] focus:bg-white focus:outline-none"
-              />
+              <div className="relative">
+                <input
+                  type={showPasscode ? 'text' : 'password'}
+                  value={passcodeInput}
+                  onChange={(e) => setPasscodeInput(e.target.value)}
+                  maxLength={64}
+                  autoComplete="current-password"
+                  placeholder="••••••••"
+                  className="min-h-[48px] w-full rounded-xl border border-[#D4A59A]/65 bg-[#FDF6F5] pl-4 pr-12 text-sm text-[#3F272B] focus:border-[#C8969B] focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasscode((prev) => !prev)}
+                  className="absolute top-1/2 right-2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#8C646B] hover:bg-[#F4DCE0]/60 cursor-pointer"
+                  aria-label={showPasscode ? 'পাসকোড লুকান' : 'পাসকোড দেখুন'}
+                >
+                  {showPasscode ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+              {!isSetupMode && (
+                <p className="mt-1.5 text-[11px] text-[#8C646B]">
+                  {envPasscodeActive
+                    ? 'উৎস: সার্ভার Environment Variable (ADMIN_PASSCODE)'
+                    : 'উৎস: অস্থায়ী ইন-মেমরি পাসকোড (স্থায়ী করতে Vercel-এ ADMIN_PASSCODE সেট করুন)'}
+                </p>
+              )}
             </div>
 
             {isSetupMode && (
@@ -615,7 +639,7 @@ export function AdminPage({
                   পাসকোড পুনরায় লিখুন
                 </label>
                 <input
-                  type="password"
+                  type={showPasscode ? 'text' : 'password'}
                   value={confirmPasscode}
                   onChange={(e) => setConfirmPasscode(e.target.value)}
                   maxLength={64}

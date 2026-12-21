@@ -69,7 +69,11 @@ function verifyPasscodeConstantTime(input: string, credential: AdminCredential):
 }
 
 function getEnvPasscode(): string {
-  return (process.env.ADMIN_PASSCODE || '').trim();
+  let raw = (process.env.ADMIN_PASSCODE || process.env.ADMIN_PASSWORD || '').trim();
+  if ((raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'"))) {
+    raw = raw.slice(1, -1).trim();
+  }
+  return raw;
 }
 
 function extractBearerToken(req: Request): string {
