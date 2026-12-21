@@ -1,0 +1,223 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Participant profile, relation, wish message, 25 quiz answers, score, timing, and winner status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "relation": {
+          "type": "string",
+          "enum": ["", "বান্ধবী", "ছোট/বড় ভাই", "বোন", "কাজিন", "অন্যান্য"]
+        },
+        "customRelation": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "wishText": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "answers": {
+          "type": "object",
+          "description": "Map of q1..q25 to selected option key ('k'|'kh'|'g'|'gh'|'')."
+        },
+        "quizScore": {
+          "type": "integer",
+          "description": "Correct answers count (0-25)."
+        },
+        "wishBonus": {
+          "type": "integer",
+          "description": "Custom bonus points awarded by admin (0-10)."
+        },
+        "totalScore": {
+          "type": "integer",
+          "description": "Combined quizScore + wishBonus (0-35)."
+        },
+        "timeTakenSeconds": {
+          "type": "number",
+          "description": "Total seconds spent completing the quiz."
+        },
+        "quizCompleted": {
+          "type": "boolean"
+        },
+        "isWinner": {
+          "type": "boolean"
+        },
+        "winnerCardTheme": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(black|white|gold|rose|#[0-9a-fA-F]{6})$"
+        },
+        "badgeLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "photoURL",
+        "relation",
+        "customRelation",
+        "wishText",
+        "answers",
+        "quizScore",
+        "wishBonus",
+        "totalScore",
+        "timeTakenSeconds",
+        "quizCompleted",
+        "isWinner",
+        "winnerCardTheme",
+        "badgeLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Public non-PII global configuration, countdown schedule, winner showcase summary, and feature flags.",
+      "type": "object",
+      "properties": {
+        "leaderboardUnlocked": {
+          "type": "boolean"
+        },
+        "resultTime": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "geminiApiEnabled": {
+          "type": "boolean"
+        },
+        "participantCount": {
+          "type": "integer"
+        },
+        "winnerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "winnerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "winnerRelation": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "winnerQuizScore": {
+          "type": "integer"
+        },
+        "winnerWishBonus": {
+          "type": "integer"
+        },
+        "winnerTotalScore": {
+          "type": "integer"
+        },
+        "winnerTimeTakenSeconds": {
+          "type": "number"
+        },
+        "winnerCardTheme": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(black|white|gold|rose|#[0-9a-fA-F]{6})$"
+        },
+        "voiceNoteUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "specialBadges": {
+          "type": "array",
+          "description": "Up to 5 virtual appreciation badge entries."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "leaderboardUnlocked",
+        "resultTime",
+        "geminiApiEnabled",
+        "participantCount",
+        "winnerUid",
+        "winnerName",
+        "winnerRelation",
+        "winnerQuizScore",
+        "winnerWishBonus",
+        "winnerTotalScore",
+        "winnerTimeTakenSeconds",
+        "winnerCardTheme",
+        "voiceNoteUrl",
+        "specialBadges",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Allowlisted admin UID document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private participant quiz record (PII protected: owner or admin only)."
+    },
+    "/settings/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Public non-PII global app configuration document (config)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Explicit admin allowlist documents."
+    }
+  }
+}

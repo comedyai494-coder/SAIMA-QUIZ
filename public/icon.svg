@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#FDF6F5"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#D4A59A" stroke-width="6" stroke-opacity="0.65"/>
+  <circle cx="256" cy="256" r="148" fill="#F4DCE0" fill-opacity="0.65"/>
+  <circle cx="256" cy="256" r="126" stroke="#C8969B" stroke-width="3" stroke-opacity="0.7"/>
+  <!-- Delicate Crown -->
+  <path d="M180 202L204 152L256 184L308 152L332 202L318 220H194L180 202Z" fill="#C8969B" stroke="#8C5960" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="204" cy="146" r="7" fill="#D4A59A"/>
+  <circle cx="256" cy="176" r="8" fill="#D4A59A"/>
+  <circle cx="308" cy="146" r="7" fill="#D4A59A"/>
+  <!-- Stylized S Monogram -->
+  <text x="256" y="326" text-anchor="middle" font-family="Georgia, serif" font-size="112" font-weight="600" fill="#5D3A3F">S</text>
+  <path d="M186 356C222 372 290 372 326 356" stroke="#D4A59A" stroke-width="4" stroke-linecap="round"/>
+</svg>

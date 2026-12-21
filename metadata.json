@@ -1,0 +1,6 @@
+{
+  "name": "[SAIMA] কুইজ — আপনি আমাকে কতটা জানেন?",
+  "description": "বন্ধু-বান্ধব, বান্ধবী ও পরিবারের জন্য ২৫টি প্রশ্নের ব্যক্তিগত বাংলা কুইজ, লাইভ কাউন্টডাউন, রোজ-গোল্ড থ্রিডি উইনার কার্ড এবং অ্যাডমিন প্যানেল।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

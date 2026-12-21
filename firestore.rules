@@ -1,0 +1,266 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'comedyai494@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidTheme(theme) {
+      return theme is string && (
+        theme in ['black', 'white', 'gold', 'rose'] ||
+        theme.matches('^#[0-9a-fA-F]{6}$')
+      );
+    }
+
+    function isValidRelation(rel) {
+      return rel is string && rel in ['', 'বান্ধবী', 'ছোট/বড় ভাই', 'বোন', 'কাজিন', 'অন্যান্য'];
+    }
+
+    function isValidTimestampOrMissing(data, key) {
+      return !(key in data) || data[key] is timestamp;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll([
+        'uid', 'name', 'email', 'photoURL', 'relation', 'customRelation',
+        'wishText', 'answers', 'quizScore', 'wishBonus', 'totalScore',
+        'timeTakenSeconds', 'quizCompleted', 'isWinner', 'winnerCardTheme',
+        'badgeLabel', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'name', 'email', 'photoURL', 'relation', 'customRelation',
+        'wishText', 'answers', 'quizScore', 'wishBonus', 'totalScore',
+        'timeTakenSeconds', 'quizCompleted', 'isWinner', 'winnerCardTheme',
+        'badgeLabel', 'createdAt', 'updatedAt', 'submittedAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+      data.email is string && data.email.size() <= 200 &&
+      data.photoURL is string && data.photoURL.size() <= 500 &&
+      isValidRelation(data.relation) &&
+      data.customRelation is string && data.customRelation.size() <= 100 &&
+      data.wishText is string && data.wishText.size() <= 250 &&
+      data.answers is map && data.answers.size() <= 25 &&
+      data.quizScore is int && data.quizScore >= 0 && data.quizScore <= 25 &&
+      data.wishBonus is int && data.wishBonus >= 0 && data.wishBonus <= 10 &&
+      data.totalScore is int && data.totalScore >= 0 && data.totalScore <= 35 &&
+      data.totalScore == data.quizScore + data.wishBonus &&
+      (data.timeTakenSeconds is int || data.timeTakenSeconds is float) &&
+      data.timeTakenSeconds >= 0 && data.timeTakenSeconds <= 36000 &&
+      data.quizCompleted is bool &&
+      data.isWinner is bool &&
+      isValidTheme(data.winnerCardTheme) &&
+      data.badgeLabel is string && data.badgeLabel.size() <= 60 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp &&
+      isValidTimestampOrMissing(data, 'submittedAt');
+    }
+
+    function isValidConfig(data) {
+      return data.keys().hasAll([
+        'leaderboardUnlocked', 'resultTime', 'geminiApiEnabled', 'participantCount',
+        'winnerUid', 'winnerName', 'winnerRelation', 'winnerQuizScore',
+        'winnerWishBonus', 'winnerTotalScore', 'winnerTimeTakenSeconds',
+        'winnerCardTheme', 'voiceNoteUrl', 'specialBadges', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'leaderboardUnlocked', 'resultTime', 'geminiApiEnabled', 'participantCount',
+        'winnerUid', 'winnerName', 'winnerRelation', 'winnerQuizScore',
+        'winnerWishBonus', 'winnerTotalScore', 'winnerTimeTakenSeconds',
+        'winnerCardTheme', 'voiceNoteUrl', 'specialBadges', 'updatedAt'
+      ]) &&
+      data.leaderboardUnlocked is bool &&
+      data.resultTime is string && data.resultTime.size() <= 64 &&
+      data.geminiApiEnabled is bool &&
+      data.participantCount is int && data.participantCount >= 0 && data.participantCount <= 1000000 &&
+      data.winnerUid is string && data.winnerUid.size() <= 128 &&
+      data.winnerName is string && data.winnerName.size() <= 120 &&
+      data.winnerRelation is string && data.winnerRelation.size() <= 120 &&
+      data.winnerQuizScore is int && data.winnerQuizScore >= 0 && data.winnerQuizScore <= 25 &&
+      data.winnerWishBonus is int && data.winnerWishBonus >= 0 && data.winnerWishBonus <= 10 &&
+      data.winnerTotalScore is int && data.winnerTotalScore >= 0 && data.winnerTotalScore <= 35 &&
+      (data.winnerTimeTakenSeconds is int || data.winnerTimeTakenSeconds is float) &&
+      data.winnerTimeTakenSeconds >= 0 && data.winnerTimeTakenSeconds <= 36000 &&
+      isValidTheme(data.winnerCardTheme) &&
+      data.voiceNoteUrl is string && data.voiceNoteUrl.size() <= 500 &&
+      data.specialBadges is list && data.specialBadges.size() <= 5 &&
+      (data.specialBadges.size() == 0 || data.specialBadges[0] is map) &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMember(data) {
+      return data.keys().hasAll(['uid', 'email', 'addedAt']) &&
+      data.keys().hasOnly(['uid', 'email', 'addedAt']) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() <= 200 &&
+      data.addedAt is timestamp;
+    }
+
+    // Users Collection (PII isolated to Owner or Admin)
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isVerified() &&
+        isValidId(uid) &&
+        isOwner(uid) &&
+        isValidUser(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().email == request.auth.token.email &&
+        incoming().quizCompleted == false &&
+        incoming().isWinner == false &&
+        incoming().quizScore == 0 &&
+        incoming().wishBonus == 0 &&
+        incoming().totalScore == 0 &&
+        incoming().timeTakenSeconds == 0 &&
+        incoming().badgeLabel == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        !('submittedAt' in incoming());
+
+      allow update: if isVerified() &&
+        isValidId(uid) &&
+        isValidUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Tier 1: Admin bonus evaluation, winner selection, badge assignment
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'wishBonus', 'totalScore', 'isWinner', 'badgeLabel', 'updatedAt'
+            ])
+          ) ||
+          // Tier 2a: Owner saves relation before quiz completion
+          (
+            isOwner(uid) &&
+            existing().quizCompleted == false &&
+            incoming().quizCompleted == false &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'relation', 'customRelation', 'name', 'photoURL', 'updatedAt'
+            ])
+          ) ||
+          // Tier 2b: Owner saves wish message before quiz completion
+          (
+            isOwner(uid) &&
+            existing().quizCompleted == false &&
+            incoming().quizCompleted == false &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'wishText', 'updatedAt'
+            ])
+          ) ||
+          // Tier 2c: Owner submits completed 25-question quiz (Terminal State Lock)
+          (
+            isOwner(uid) &&
+            existing().quizCompleted == false &&
+            incoming().quizCompleted == true &&
+            incoming().submittedAt == request.time &&
+            incoming().wishBonus == existing().wishBonus &&
+            incoming().isWinner == existing().isWinner &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'answers', 'quizScore', 'totalScore', 'timeTakenSeconds',
+              'quizCompleted', 'submittedAt', 'updatedAt'
+            ])
+          ) ||
+          // Tier 2d: Winner updates their chosen 3D card theme (black / gold / rose)
+          (
+            isOwner(uid) &&
+            existing().isWinner == true &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'winnerCardTheme', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // Public Non-PII Configuration & Winner Showcase
+    match /settings/{configId} {
+      allow get: if configId == 'config';
+      allow list: if false;
+
+      allow create: if configId == 'config' &&
+        isAdmin() &&
+        isValidConfig(incoming()) &&
+        incoming().updatedAt == request.time;
+
+      allow update: if configId == 'config' &&
+        isValidConfig(incoming()) && (
+          // Admin full config management
+          (
+            isAdmin() &&
+            incoming().updatedAt == request.time &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'leaderboardUnlocked', 'resultTime', 'geminiApiEnabled', 'participantCount',
+              'winnerUid', 'winnerName', 'winnerRelation', 'winnerQuizScore',
+              'winnerWishBonus', 'winnerTotalScore', 'winnerTimeTakenSeconds',
+              'winnerCardTheme', 'voiceNoteUrl', 'specialBadges', 'updatedAt'
+            ])
+          ) ||
+          // Atomic +1 participant counter when a verified user creates their doc
+          (
+            isVerified() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['participantCount', 'updatedAt']) &&
+            incoming().participantCount == existing().participantCount + 1 &&
+            incoming().updatedAt == request.time &&
+            !exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+            existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+          ) ||
+          // Winner selects their preferred 3D luxury card color theme
+          (
+            isVerified() &&
+            existing().leaderboardUnlocked == true &&
+            existing().winnerUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['winnerCardTheme', 'updatedAt']) &&
+            incoming().updatedAt == request.time
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // Explicit Admin Allowlist
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isValidId(uid) && isAdmin() && isValidAdminMember(incoming()) && incoming().addedAt == request.time;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+  }
+}
