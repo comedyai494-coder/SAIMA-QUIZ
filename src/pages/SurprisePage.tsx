@@ -199,8 +199,8 @@ export function SurprisePage({
   const shareText = `আমি [SAIMA]-এর কুইজে অংশ নিয়েছি! আপনিও দেখুন আপুকে কতটা জানেন: ${shareUrl}`;
 
   return (
-    <section className="animate-fade-in-up mx-auto max-w-2xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="glass-panel rounded-3xl p-6 text-center sm:p-10">
+    <section className="animate-fade-in-up mx-auto max-w-2xl px-3.5 py-6 sm:px-6 sm:py-12">
+      <div className="glass-panel rounded-3xl p-5 text-center sm:p-10">
         <p className="text-xs font-medium text-[#8C646B]">
           ধন্যবাদ, {userDoc.name} · সম্পর্ক: {relationLabel}
         </p>
@@ -235,7 +235,7 @@ export function SurprisePage({
               type="button"
               disabled={voiceLoading}
               onClick={() => void handleVoiceToggle()}
-              className="btn-primary relative inline-flex min-h-[54px] items-center gap-2.5 rounded-full px-7 text-sm font-semibold cursor-pointer sm:text-base"
+              className="btn-primary relative inline-flex min-h-[54px] max-w-full items-center justify-center gap-2.5 rounded-full px-6 text-sm font-semibold cursor-pointer sm:px-7 sm:text-base"
             >
               {voiceLoading ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
@@ -302,10 +302,10 @@ export function SurprisePage({
           <button
             type="button"
             onClick={onGoToLeaderboard}
-            className="btn-primary mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl text-base font-semibold cursor-pointer sm:w-auto sm:px-9"
+            className="btn-primary mt-5 inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold cursor-pointer sm:w-auto sm:px-9 sm:text-base"
           >
             <span>লাইভ কাউন্টডাউন ও রেজাল্ট পেজে যান</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
       </div>

@@ -164,7 +164,7 @@ export function QuizArenaPage({ onSubmitQuiz }: QuizArenaPageProps) {
                   >
                     {OPTION_LABELS[optKey]}
                   </span>
-                  <span className="text-base font-medium leading-snug">
+                  <span className="min-w-0 break-words text-[15px] font-medium leading-snug sm:text-base">
                     {currentQuestion.options[optKey]}
                   </span>
                 </button>
@@ -179,12 +179,12 @@ export function QuizArenaPage({ onSubmitQuiz }: QuizArenaPageProps) {
           </p>
         )}
 
-        <div className="mt-7 flex items-center justify-between gap-3">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-2.5">
           <button
             type="button"
             disabled={submitting}
             onClick={() => void advanceOrSubmit('')}
-            className="text-sm font-medium text-[#8C646B] hover:text-[#3F272B] cursor-pointer px-2 py-2"
+            className="min-h-[44px] px-3 py-2 text-sm font-medium text-[#8C646B] hover:text-[#3F272B] whitespace-nowrap cursor-pointer"
           >
             এড়িয়ে যান
           </button>
@@ -193,7 +193,7 @@ export function QuizArenaPage({ onSubmitQuiz }: QuizArenaPageProps) {
             type="button"
             disabled={!selected || submitting}
             onClick={() => void advanceOrSubmit(selected)}
-            className="btn-primary inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-7 text-sm font-semibold cursor-pointer sm:text-base"
+            className="btn-primary inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold whitespace-nowrap cursor-pointer sm:px-7 sm:text-base"
           >
             <span>
               {submitting
@@ -202,7 +202,7 @@ export function QuizArenaPage({ onSubmitQuiz }: QuizArenaPageProps) {
                   ? 'কুইজ সাবমিট করুন'
                   : 'পরবর্তী প্রশ্ন'}
             </span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
       </div>

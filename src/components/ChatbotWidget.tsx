@@ -99,11 +99,11 @@ export function ChatbotWidget({ enabled }: ChatbotWidgetProps) {
   };
 
   return (
-    <div className="no-print fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-6">
+    <div className="no-print fixed right-3 bottom-[4.5rem] z-40 sm:right-6 sm:bottom-6">
       {open && (
         <div
-          className="glass-panel animate-fade-in-up mb-3 flex w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl"
-          style={{ height: 'min(470px, 68vh)' }}
+          className="glass-panel animate-fade-in-up mb-3 flex w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden rounded-3xl"
+          style={{ height: 'min(440px, calc(100dvh - 10rem))' }}
           role="dialog"
           aria-label="কুইজ সহায়ক চ্যাট"
         >

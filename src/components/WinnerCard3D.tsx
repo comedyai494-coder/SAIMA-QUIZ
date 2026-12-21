@@ -102,7 +102,7 @@ export function WinnerCard3D({
             আপনার পছন্দের কার্ডের রঙ বেছে নিন {savingTheme ? '(সেভ হচ্ছে...)' : ''}
           </p>
           <div
-            className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border p-1.5"
+            className="grid w-full max-w-sm grid-cols-2 gap-1.5 rounded-2xl border p-2 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center"
             style={{
               borderColor: 'var(--hairline)',
               backgroundColor: 'var(--frosted-glass)',
@@ -116,7 +116,7 @@ export function WinnerCard3D({
                   key={themeKey}
                   type="button"
                   onClick={() => onThemeChange(themeKey)}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-sm font-medium transition cursor-pointer whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-3.5 py-1.5 text-sm font-medium transition cursor-pointer whitespace-nowrap"
                   style={
                     active
                       ? {
@@ -137,7 +137,7 @@ export function WinnerCard3D({
 
             {/* Custom Color Picker */}
             <div
-              className="flex items-center gap-1.5 rounded-xl border px-2.5 py-1"
+              className="col-span-2 flex items-center justify-between gap-2 rounded-xl border px-3 py-1.5 sm:col-span-1 sm:justify-center sm:px-2.5 sm:py-1"
               style={{ borderColor: 'var(--hairline)' }}
             >
               <input
@@ -145,12 +145,12 @@ export function WinnerCard3D({
                 aria-label="যেকোনো কাস্টম রঙ বেছে নিন"
                 value={customHex}
                 onChange={(e) => setCustomHex(e.target.value)}
-                className="h-7 w-8 cursor-pointer rounded border-0 bg-transparent p-0"
+                className="h-8 w-10 cursor-pointer rounded border-0 bg-transparent p-0 sm:h-7 sm:w-8"
               />
               <button
                 type="button"
                 onClick={() => onThemeChange(customHex)}
-                className="min-h-[32px] rounded-lg px-2.5 text-xs font-semibold cursor-pointer whitespace-nowrap"
+                className="min-h-[36px] flex-1 rounded-lg px-3 text-xs font-semibold cursor-pointer whitespace-nowrap sm:min-h-[32px] sm:flex-none sm:px-2.5"
                 style={{
                   backgroundColor:
                     selectedTheme.toLowerCase() === customHex.toLowerCase()
@@ -162,7 +162,7 @@ export function WinnerCard3D({
                       : 'var(--ink-primary)',
                 }}
               >
-                কাস্টম সেভ
+                কাস্টম রঙ সেভ
               </button>
             </div>
           </div>

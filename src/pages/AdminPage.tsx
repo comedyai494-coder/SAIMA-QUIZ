@@ -535,8 +535,8 @@ export function AdminPage({
   // GATE 1: Verify Google Admin Email
   if (!firebaseUser) {
     return (
-      <section className="animate-fade-in-up mx-auto max-w-lg px-4 py-12">
-        <div className="glass-panel rounded-3xl p-8 text-center">
+      <section className="animate-fade-in-up mx-auto max-w-lg px-3.5 py-8 sm:py-12">
+        <div className="glass-panel rounded-3xl p-6 text-center sm:p-8">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#D4A59A]/60 bg-[#F4DCE0]/65 text-[#8C5960]">
             <Shield className="h-6 w-6" />
           </div>
@@ -558,8 +558,8 @@ export function AdminPage({
 
   if (!isAuthorizedGoogleAdmin) {
     return (
-      <section className="animate-fade-in-up mx-auto max-w-lg px-4 py-12">
-        <div className="glass-panel rounded-3xl p-8 text-center">
+      <section className="animate-fade-in-up mx-auto max-w-lg px-3.5 py-8 sm:py-12">
+        <div className="glass-panel rounded-3xl p-6 text-center sm:p-8">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#D98B92] bg-[#FFF0F1] text-[#8A3B43]">
             <Lock className="h-6 w-6" />
           </div>
@@ -583,8 +583,8 @@ export function AdminPage({
   if (!adminToken) {
     const isSetupMode = passcodeConfigured === false;
     return (
-      <section className="animate-fade-in-up mx-auto max-w-md px-4 py-12">
-        <div className="glass-panel rounded-3xl p-8">
+      <section className="animate-fade-in-up mx-auto max-w-md px-3.5 py-8 sm:py-12">
+        <div className="glass-panel rounded-3xl p-6 sm:p-8">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#D4A59A]/60 bg-[#F4DCE0]/65 text-[#8C5960]">
             <Lock className="h-6 w-6" />
           </div>
@@ -673,7 +673,7 @@ export function AdminPage({
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-3.5 py-6 sm:px-6 sm:py-8">
       {/* Screen UI (Hidden on Print) */}
       <div className="no-print space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -712,26 +712,26 @@ export function AdminPage({
         )}
 
         {/* Summary KPI Strip */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="glass-panel rounded-2xl p-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+          <div className="glass-panel min-w-0 rounded-2xl p-3.5 sm:p-4">
             <p className="text-xs text-[#8C646B]">মোট অংশগ্রহণকারী</p>
             <p className="mt-1 text-2xl font-bold text-[#3F272B] tabular-nums">
               {toBengaliDigits(participants.length)}
             </p>
           </div>
-          <div className="glass-panel rounded-2xl p-4">
+          <div className="glass-panel min-w-0 rounded-2xl p-3.5 sm:p-4">
             <p className="text-xs text-[#8C646B]">কুইজ সম্পন্ন</p>
             <p className="mt-1 text-2xl font-bold text-[#3F272B] tabular-nums">
               {toBengaliDigits(completedCount)}
             </p>
           </div>
-          <div className="glass-panel rounded-2xl p-4">
+          <div className="glass-panel min-w-0 rounded-2xl p-3.5 sm:p-4">
             <p className="text-xs text-[#8C646B]">লিডারবোর্ড স্ট্যাটাস</p>
-            <p className="mt-1 text-base font-bold text-[#3F272B]">
+            <p className="mt-1 break-words text-base font-bold text-[#3F272B]">
               {config.leaderboardUnlocked ? 'আনলকড' : 'লক করা'}
             </p>
           </div>
-          <div className="glass-panel rounded-2xl p-4">
+          <div className="glass-panel min-w-0 rounded-2xl p-3.5 sm:p-4">
             <p className="text-xs text-[#8C646B]">নির্বাচিত চ্যাম্পিয়ন</p>
             <p className="mt-1 truncate text-base font-bold text-[#3F272B]">
               {config.winnerName || 'নির্বাচিত হয়নি'}
@@ -741,24 +741,24 @@ export function AdminPage({
 
         {/* Master Controls + Export Suite */}
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="glass-panel rounded-3xl p-6 lg:col-span-7">
+          <div className="glass-panel min-w-0 rounded-3xl p-5 sm:p-6 lg:col-span-7">
             <h2 className="text-lg font-semibold text-[#3F272B]">মাস্টার কন্ট্রোল</h2>
 
-            <div className="mt-4 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
               <button
                 type="button"
                 disabled={savingConfig}
                 onClick={() => void handleToggleLeaderboard()}
-                className="btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 text-sm font-semibold cursor-pointer"
+                className="btn-primary inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold cursor-pointer sm:w-auto"
               >
                 {config.leaderboardUnlocked ? (
                   <>
-                    <Lock className="h-4 w-4" />
+                    <Lock className="h-4 w-4 shrink-0" />
                     <span>Lock Leaderboard</span>
                   </>
                 ) : (
                   <>
-                    <Unlock className="h-4 w-4" />
+                    <Unlock className="h-4 w-4 shrink-0" />
                     <span>Unlock Leaderboard</span>
                   </>
                 )}
@@ -768,7 +768,7 @@ export function AdminPage({
                 type="button"
                 disabled={savingConfig}
                 onClick={() => void handleToggleChatbot()}
-                className="btn-secondary inline-flex min-h-[46px] items-center gap-2 rounded-xl px-5 text-sm font-medium cursor-pointer"
+                className="btn-secondary inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium cursor-pointer sm:w-auto"
               >
                 <span>
                   AI চ্যাটবট: {config.geminiApiEnabled ? 'চালু' : 'বন্ধ'}
@@ -776,7 +776,7 @@ export function AdminPage({
               </button>
             </div>
 
-            <p className="mt-2.5 text-xs text-[#8C646B]">
+            <p className="mt-2.5 break-words text-xs text-[#8C646B]">
               সার্ভার AI স্ট্যাটাস:{' '}
               {geminiServerConfigured
                 ? 'সংযুক্ত (নিরাপদ সার্ভার-সাইড প্রক্সি)'
@@ -784,7 +784,7 @@ export function AdminPage({
             </p>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div>
+              <div className="min-w-0">
                 <label className="mb-1 block text-xs font-medium text-[#5D3A3F]">
                   ফলাফল প্রকাশের তারিখ ও সময়
                 </label>
@@ -792,10 +792,10 @@ export function AdminPage({
                   type="datetime-local"
                   value={resultTimeInput}
                   onChange={(e) => setResultTimeInput(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-[#D4A59A]/60 bg-[#FDF6F5] px-3 text-sm text-[#3F272B]"
+                  className="min-h-[44px] w-full min-w-0 rounded-xl border border-[#D4A59A]/60 bg-[#FDF6F5] px-3 text-sm text-[#3F272B]"
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label className="mb-1 block text-xs font-medium text-[#5D3A3F]">
                   ভয়েস নোট অডিও URL (ঐচ্ছিক MP3)
                 </label>
@@ -804,7 +804,7 @@ export function AdminPage({
                   value={voiceUrlInput}
                   onChange={(e) => setVoiceUrlInput(e.target.value)}
                   placeholder="https://... অথবা /assets/voice.mp3"
-                  className="min-h-[44px] w-full rounded-xl border border-[#D4A59A]/60 bg-[#FDF6F5] px-3 text-sm text-[#3F272B]"
+                  className="min-h-[44px] w-full min-w-0 rounded-xl border border-[#D4A59A]/60 bg-[#FDF6F5] px-3 text-sm text-[#3F272B]"
                 />
               </div>
             </div>
@@ -813,13 +813,13 @@ export function AdminPage({
               type="button"
               disabled={savingConfig}
               onClick={() => void handleSaveMasterSettings()}
-              className="btn-secondary mt-4 min-h-[44px] rounded-xl px-5 text-sm font-medium cursor-pointer"
+              className="btn-secondary mt-4 min-h-[44px] w-full rounded-xl px-5 text-sm font-medium cursor-pointer sm:w-auto"
             >
               {savingConfig ? 'সেভ হচ্ছে...' : 'সময় ও সেটিংস সেভ করুন'}
             </button>
           </div>
 
-          <div className="glass-panel flex flex-col justify-between rounded-3xl p-6 lg:col-span-5">
+          <div className="glass-panel flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-5">
             <div>
               <h2 className="text-lg font-semibold text-[#3F272B]">অটো-আপডেটেড রিপোর্ট এক্সপোর্ট</h2>
               <p className="mt-1.5 text-sm text-[#6F4E53]">
@@ -831,26 +831,26 @@ export function AdminPage({
               <button
                 type="button"
                 onClick={handlePrintPdfReport}
-                className="btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl text-sm font-semibold cursor-pointer"
+                className="btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold cursor-pointer"
               >
-                <Printer className="h-4 w-4" />
+                <Printer className="h-4 w-4 shrink-0" />
                 <span>পূর্ণ বাংলা PDF রিপোর্ট তৈরি / প্রিন্ট</span>
               </button>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2">
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-sm font-medium cursor-pointer"
+                  className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium cursor-pointer sm:text-sm"
                 >
-                  <FileSpreadsheet className="h-4 w-4" />
+                  <FileSpreadsheet className="h-4 w-4 shrink-0" />
                   <span>CSV ডাউনলোড</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleExportJson}
-                  className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-sm font-medium cursor-pointer"
+                  className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-xs font-medium cursor-pointer sm:text-sm"
                 >
-                  <Download className="h-4 w-4" />
+                  <Download className="h-4 w-4 shrink-0" />
                   <span>JSON ডাউনলোড</span>
                 </button>
               </div>
@@ -891,12 +891,12 @@ export function AdminPage({
                     }`}
                   >
                     <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
-                      <div className="space-y-1.5">
+                      <div className="min-w-0 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                           <span className="text-sm font-bold text-[#B88287] tabular-nums">
                             #{toBengaliDigits(idx + 1)}
                           </span>
-                          <h3 className="text-base font-bold text-[#3F272B]">{p.name}</h3>
+                          <h3 className="break-words text-base font-bold text-[#3F272B]">{p.name}</h3>
                           <span className="text-xs text-[#7F5A61]">· {rel}</span>
                           {p.isWinner && (
                             <span className="inline-flex items-center gap-1 text-xs font-bold text-[#8C434B]">
@@ -904,7 +904,7 @@ export function AdminPage({
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-[#8C646B]">{p.email}</p>
+                        <p className="break-all text-xs text-[#8C646B]">{p.email}</p>
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5D3A3F] tabular-nums">
                           <span>কুইজ স্কোর: <strong>{toBengaliDigits(p.quizScore)}/২৫</strong></span>
                           <span>বোনাস: <strong>+{toBengaliDigits(p.wishBonus)}</strong></span>
@@ -913,16 +913,16 @@ export function AdminPage({
                           <span>{p.quizCompleted ? 'সম্পন্ন' : 'চলমান'}</span>
                         </div>
                         {p.wishText && (
-                          <p className="mt-2 rounded-xl border border-[#D4A59A]/35 bg-[#FDF6F5] px-3.5 py-2.5 text-sm leading-relaxed text-[#4E3136]">
+                          <p className="mt-2 break-words rounded-xl border border-[#D4A59A]/35 bg-[#FDF6F5] px-3.5 py-2.5 text-sm leading-relaxed text-[#4E3136]">
                             “{p.wishText}”
                           </p>
                         )}
                       </div>
 
                       {/* Controls Column */}
-                      <div className="flex flex-col gap-2.5 sm:min-w-[270px]">
+                      <div className="flex w-full flex-col gap-2.5 lg:w-auto lg:min-w-[280px]">
                         <div className="grid grid-cols-2 gap-2">
-                          <div>
+                          <div className="min-w-0">
                             <label className="mb-1 block text-[11px] font-medium text-[#7F5A61]">
                               বোনাস (০–১০)
                             </label>
@@ -937,10 +937,10 @@ export function AdminPage({
                                   [p.uid]: e.target.value,
                                 }))
                               }
-                              className="min-h-[40px] w-full rounded-lg border border-[#D4A59A]/60 bg-[#FDF6F5] px-2.5 text-sm tabular-nums"
+                              className="min-h-[44px] w-full min-w-0 rounded-lg border border-[#D4A59A]/60 bg-[#FDF6F5] px-2.5 text-sm tabular-nums"
                             />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <label className="mb-1 block text-[11px] font-medium text-[#7F5A61]">
                               সম্মাননা ব্যাজ
                             </label>
@@ -952,7 +952,7 @@ export function AdminPage({
                                   [p.uid]: e.target.value,
                                 }))
                               }
-                              className="min-h-[40px] w-full rounded-lg border border-[#D4A59A]/60 bg-[#FDF6F5] px-2 text-xs"
+                              className="min-h-[44px] w-full min-w-0 rounded-lg border border-[#D4A59A]/60 bg-[#FDF6F5] px-2 text-xs"
                             >
                               <option value="">কোনোটি না</option>
                               {BADGE_PRESETS.map((b) => (
@@ -964,12 +964,12 @@ export function AdminPage({
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap gap-2">
+                        <div className="grid grid-cols-2 gap-2">
                           <button
                             type="button"
                             disabled={isSaving}
                             onClick={() => void handleSaveBonusAndBadge(p)}
-                            className="btn-secondary flex-1 min-h-[40px] rounded-lg px-3 text-xs font-semibold cursor-pointer"
+                            className="btn-secondary min-h-[44px] rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap cursor-pointer"
                           >
                             বোনাস সেভ
                           </button>
@@ -979,7 +979,7 @@ export function AdminPage({
                               type="button"
                               disabled={isSaving}
                               onClick={() => void handleUnwinner(p)}
-                              className="min-h-[40px] flex-1 rounded-lg border border-[#D98B92] bg-[#FFF0F1] px-3 text-xs font-semibold text-[#8A3B43] hover:bg-[#FFE2E5] cursor-pointer"
+                              className="min-h-[44px] rounded-lg border border-[#D98B92] bg-[#FFF0F1] px-2.5 text-xs font-semibold text-[#8A3B43] whitespace-nowrap hover:bg-[#FFE2E5] cursor-pointer"
                             >
                               Unwinner
                             </button>
@@ -988,7 +988,7 @@ export function AdminPage({
                               type="button"
                               disabled={isSaving}
                               onClick={() => void handleSubmitWinner(p)}
-                              className="btn-primary min-h-[40px] flex-1 rounded-lg px-3 text-xs font-semibold cursor-pointer"
+                              className="btn-primary min-h-[44px] rounded-lg px-2.5 text-xs font-semibold whitespace-nowrap cursor-pointer"
                             >
                               Submit Winner
                             </button>
@@ -998,14 +998,14 @@ export function AdminPage({
                         <button
                           type="button"
                           onClick={() => setExpandedUid(isExpanded ? null : p.uid)}
-                          className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#D4A59A]/45 bg-white px-3 text-xs font-medium text-[#6F4E53] hover:bg-[#F4DCE0]/50 cursor-pointer"
+                          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-[#D4A59A]/45 bg-white px-3 text-xs font-medium text-[#6F4E53] hover:bg-[#F4DCE0]/50 cursor-pointer"
                         >
-                          <FileText className="h-3.5 w-3.5" />
+                          <FileText className="h-3.5 w-3.5 shrink-0" />
                           <span>{isExpanded ? 'উত্তর বন্ধ করুন' : '২৫টি প্রশ্নের উত্তর দেখুন'}</span>
                           {isExpanded ? (
-                            <ChevronUp className="h-3.5 w-3.5" />
+                            <ChevronUp className="h-3.5 w-3.5 shrink-0" />
                           ) : (
-                            <ChevronDown className="h-3.5 w-3.5" />
+                            <ChevronDown className="h-3.5 w-3.5 shrink-0" />
                           )}
                         </button>
                       </div>

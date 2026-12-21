@@ -109,8 +109,8 @@ export function LeaderboardPage({
   // LOCKED STATE
   if (!config.leaderboardUnlocked) {
     return (
-      <section className="animate-fade-in-up mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <div className="glass-panel rounded-3xl p-6 text-center sm:p-10">
+      <section className="animate-fade-in-up mx-auto max-w-3xl px-3.5 py-6 sm:px-6 sm:py-12">
+        <div className="glass-panel rounded-3xl p-5 text-center sm:p-10">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#D4A59A]/60 bg-[#F4DCE0]/65 text-[#8C5960]">
             <Lock className="h-6 w-6" />
           </div>
@@ -123,7 +123,7 @@ export function LeaderboardPage({
           </p>
 
           {/* Live Reverse Countdown Clock */}
-          <div className="mx-auto mt-7 grid max-w-lg grid-cols-4 gap-2.5 sm:gap-4">
+          <div className="mx-auto mt-7 grid max-w-lg grid-cols-4 gap-1.5 sm:gap-4">
             {[
               { label: 'দিন', value: countdown.days },
               { label: 'ঘণ্টা', value: countdown.hours },
@@ -132,12 +132,12 @@ export function LeaderboardPage({
             ].map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl border border-[#D4A59A]/50 bg-white/85 px-2 py-4 sm:py-5"
+                className="rounded-2xl border border-[#D4A59A]/50 bg-white/85 px-1 py-3 sm:px-2 sm:py-5"
               >
-                <p className="text-2xl font-bold text-[#3F272B] tabular-nums sm:text-3xl">
+                <p className="text-xl font-bold text-[#3F272B] tabular-nums sm:text-3xl">
                   {toBengaliDigits(String(item.value).padStart(2, '0'))}
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#8C646B]">{item.label}</p>
+                <p className="mt-1 text-[11px] font-medium text-[#8C646B] sm:text-xs">{item.label}</p>
               </div>
             ))}
           </div>
@@ -174,8 +174,8 @@ export function LeaderboardPage({
   const hasWinner = Boolean(config.winnerUid && config.winnerName);
 
   return (
-    <section className="animate-fade-in-up mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="glass-panel rounded-3xl p-6 text-center sm:p-10">
+    <section className="animate-fade-in-up mx-auto max-w-5xl px-3.5 py-6 sm:px-6 sm:py-12">
+      <div className="glass-panel rounded-3xl p-5 text-center sm:p-10">
         <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full border border-[#D4A59A]/60 bg-[#F4DCE0]/70 text-[#8C5960]">
           <Trophy className="h-6 w-6" />
         </div>
@@ -266,20 +266,20 @@ export function LeaderboardPage({
         )}
 
         {/* Social Share Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 border-t border-[#D4A59A]/40 pt-6">
+        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 border-t border-[#D4A59A]/40 pt-6 sm:flex-row sm:items-center">
           <a
             href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-sm font-medium"
+            className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium"
           >
-            <Share2 className="h-4 w-4" />
+            <Share2 className="h-4 w-4 shrink-0" />
             <span>WhatsApp-এ শেয়ার</span>
           </a>
           <button
             type="button"
             onClick={handleCopyShare}
-            className="btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 text-sm font-medium cursor-pointer"
+            className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium cursor-pointer"
           >
             <span>{copiedShare ? 'লিংক কপি হয়েছে!' : 'Messenger / লিংক কপি'}</span>
           </button>

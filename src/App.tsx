@@ -395,7 +395,7 @@ function QuizApp() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden">
       <AmbientBackdrop />
       <TopBar
         route={route}
@@ -406,7 +406,7 @@ function QuizApp() {
         onChangeSiteTheme={setSiteTheme}
       />
 
-      <main className="relative z-10 flex-1 pb-24">
+      <main className="relative z-10 flex-1 pb-36 sm:pb-24">
         {!authReady ? (
           <div className="flex min-h-[60vh] items-center justify-center p-6 text-sm text-[#8C646B]">
             লোড হচ্ছে...

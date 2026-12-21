@@ -36,7 +36,7 @@ export function PWAInstallButton() {
 
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#3F272B]/40 p-4 backdrop-blur-sm">
-            <div className="glass-panel w-full max-w-sm rounded-3xl p-6 text-center">
+            <div className="glass-panel max-h-[90dvh] w-full max-w-sm overflow-y-auto rounded-3xl p-5 text-center sm:p-6">
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="text-lg font-semibold text-[#3F272B]">হোম স্ক্রিনে যুক্ত করুন</h3>
                 <button
@@ -75,7 +75,7 @@ export function OfflineIndicator() {
   if (isOnline) return null;
 
   return (
-    <div className="no-print fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-full bg-[#3F272B] px-4 py-2 text-xs font-medium text-[#FDF6F5] shadow-lg">
+    <div className="no-print fixed bottom-[4.75rem] left-3 right-3 z-50 flex max-w-xs items-center gap-2 rounded-full bg-[#3F272B] px-4 py-2 text-xs font-medium text-[#FDF6F5] shadow-lg sm:bottom-4 sm:left-4 sm:right-auto">
       <WifiOff className="h-3.5 w-3.5 text-[#F4DCE0]" />
       <span>অফলাইন মোড — সংযোগ বিচ্ছিন্ন</span>
     </div>

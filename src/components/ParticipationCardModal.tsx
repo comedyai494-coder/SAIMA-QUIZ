@@ -46,8 +46,8 @@ export function ParticipationCardModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#3F272B]/45 p-4 backdrop-blur-sm">
-      <div className="glass-panel animate-fade-in-up w-full max-w-md rounded-3xl p-5 sm:p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#3F272B]/45 p-3 backdrop-blur-sm sm:p-4">
+      <div className="glass-panel animate-fade-in-up max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-3xl p-4 sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-base font-semibold text-[#3F272B]">শেয়ারেবল পার্টিসিপেশন কার্ড</h3>
           <button
@@ -120,7 +120,7 @@ export function ParticipationCardModal({
             type="button"
             onClick={() => void handleDownload()}
             disabled={downloading}
-            className="btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl text-sm font-medium cursor-pointer sm:col-span-2"
+            className="btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium cursor-pointer sm:col-span-2"
           >
             <Download className="h-4 w-4" />
             <span>{downloading ? 'ডাউনলোড হচ্ছে...' : 'স্টোরি কার্ড সেভ করুন (PNG)'}</span>
@@ -130,9 +130,9 @@ export function ParticipationCardModal({
             href={`https://wa.me/?text=${encodeURIComponent(shareText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-sm font-medium"
+            className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-medium"
           >
-            <Share2 className="h-3.5 w-3.5" />
+            <Share2 className="h-3.5 w-3.5 shrink-0" />
             <span>WhatsApp</span>
           </a>
 
@@ -144,9 +144,9 @@ export function ParticipationCardModal({
                 navigator.clipboard?.writeText(shareText).catch(() => {});
               }
             }}
-            className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl text-sm font-medium"
+            className="btn-secondary inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 text-sm font-medium"
           >
-            <Share2 className="h-3.5 w-3.5" />
+            <Share2 className="h-3.5 w-3.5 shrink-0" />
             <span>Messenger / কপি</span>
           </a>
         </div>

@@ -64,15 +64,15 @@ export function WelcomePage({
             <button
               type="button"
               onClick={onStartLogin}
-              className="btn-primary inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-7 text-sm font-semibold cursor-pointer sm:text-base"
+              className="btn-primary inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-semibold cursor-pointer sm:w-auto sm:px-7 sm:text-base"
             >
               <span>বিস্তারিত পড়ে শুরু করুন</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 shrink-0" />
             </button>
             <button
               type="button"
               onClick={onStartLogin}
-              className="btn-secondary inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 text-sm font-medium cursor-pointer"
+              className="btn-secondary inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium cursor-pointer sm:w-auto sm:px-6"
             >
               <span>Skip করুন → লগইনে যান</span>
             </button>
@@ -81,7 +81,7 @@ export function WelcomePage({
           <button
             type="button"
             onClick={onViewLeaderboard}
-            className="mt-4 w-fit text-sm font-medium text-[#8C646B] underline decoration-[#D4A59A] underline-offset-4 transition hover:text-[#3F272B] cursor-pointer"
+            className="mt-2 inline-flex min-h-[44px] w-fit items-center text-sm font-medium text-[#8C646B] underline decoration-[#D4A59A] underline-offset-4 transition hover:text-[#3F272B] cursor-pointer"
           >
             লাইভ কাউন্টডাউন ও রেজাল্ট দেখুন
           </button>
